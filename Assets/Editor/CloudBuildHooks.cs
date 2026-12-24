@@ -57,6 +57,8 @@ public static class CloudBuildHooks
         files.AddRange(Directory.GetFiles("ProjectSettings", "*", SearchOption.AllDirectories));
         files.AddRange(Directory.GetFiles("Assets", "*.meta", SearchOption.AllDirectories));
         files.AddRange(Directory.GetFiles("Assets/_Project/Settings", "*.asset", SearchOption.AllDirectories));
+        // URP creates its global settings and default volume profile directly in Assets.
+        files.AddRange(Directory.GetFiles("Assets", "*.asset", SearchOption.TopDirectoryOnly));
         files.Add("Packages/packages-lock.json");
         return files.Where(File.Exists).Select(path => path.Replace('\\', '/')).Distinct();
     }
